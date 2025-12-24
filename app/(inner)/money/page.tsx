@@ -1,4 +1,3 @@
-// app/(inner)/money/page.tsx
 "use client";
 
 import { motion } from "framer-motion";
@@ -9,27 +8,35 @@ const secondaryFont = Roboto({ subsets: ["latin"], weight: "400" });
 
 export default function MoneyPage() {
   return (
-    <div className="h-screen w-screen flex flex-col items-center justify-center p-6 bg-gradient-to-b from-[#2e5e2e]/20 to-transparent">
+    <div className="relative h-screen w-screen flex items-center justify-center p-4 sm:p-6 overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-red-900/10 via-transparent to-green-900/10 pointer-events-none" />
+
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.6 }}
-        className="text-center max-w-md"
+        className="relative z-10 text-center max-w-md w-full px-2"
       >
-        <h2 className="text-4xl font-bold text-[#d42020] mb-6">💸 Oops!</h2>
-        <p className={`${secondaryFont.className} text-lg text-white/90`}>
+        {/* Use deep Christmas red for heading */}
+        <h2 className="text-3xl sm:text-4xl font-bold text-[#8b181d] mb-5">
+          💸 Oops!
+        </h2>
+
+        {/* Body text in dark forest green — readable on light backgrounds */}
+        <p className={`${secondaryFont.className} text-lg sm:text-xl text-[#2e5e2e] mb-4`}>
           Feeling a little greedy today? 😏
         </p>
-        <p className={`${secondaryFont.className} mt-4 text-white/80`}>
+        <p className={`${secondaryFont.className} mt-3 text-[#2e5e2e] opacity-90`}>
           The best gifts aren’t in your wallet… they’re in your heart. ❤️
         </p>
-        <p className={`${secondaryFont.className} mt-2 text-white/70 text-sm`}>
+        <p className={`${secondaryFont.className} mt-2 text-[#2e5e2e] text-sm sm:text-base opacity-80`}>
           May the new year teach you the joy of giving more than taking.
         </p>
 
+        {/* Button: red outline with green hover or consistent red */}
         <Link
           href="/"
-          className="mt-8 inline-block px-6 py-3 bg-white/20 backdrop-blur-sm text-white rounded-full hover:bg-white/30 transition"
+          className="mt-7 inline-block px-6 py-3 bg-[#8b181d] text-white font-medium rounded-full shadow hover:bg-[#6a1215] transition-all duration-300 text-base"
         >
           ← Back to Joy
         </Link>
