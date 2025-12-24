@@ -18,7 +18,6 @@ const secondaryFont = Roboto({
 export default function HomePage() {
   return (
     <main className="h-screen w-screen flex flex-col items-center justify-center p-4 relative overflow-hidden">
-      {/* Subtle tinted overlay for contrast on bright backgrounds */}
       <div className="absolute inset-0 bg-gradient-to-b from-red-900/10 via-transparent to-green-900/10 pointer-events-none" />
 
       <motion.div
@@ -41,7 +40,6 @@ export default function HomePage() {
         May your days be full of joy, laughter, and little surprises… and may the coming year fill you with determination, passion, and discipline to chase every goal you dream of!
       </motion.p>
 
-      {/* Buttons */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -53,7 +51,7 @@ export default function HomePage() {
           className="group px-6 sm:px-8 py-3 sm:py-4 bg-[#8b181d] text-white font-bold rounded-full shadow-lg hover:bg-[#6a1215] transition-all duration-300 hover:shadow-xl hover:scale-105 relative overflow-hidden text-base sm:text-lg"
         >
           <span className="relative z-10 flex items-center justify-center gap-2">
-            Hidden Gift 🎁
+            Mystery Gift 🎁
           </span>
           <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
         </Link>
