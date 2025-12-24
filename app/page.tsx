@@ -1,32 +1,80 @@
-import { Mountains_of_Christmas, Roboto } from 'next/font/google'
+"use client";
+import { motion } from "framer-motion";
+import Link from "next/link";
+import { Mountains_of_Christmas, Roboto } from "next/font/google";
+import BlurryCard from "@/components/SimCards";
 
 const christmasFont = Mountains_of_Christmas({
-  subsets: ['latin'],
-  weight: '400',
-})
-
-const colors = [
-  { red: "#8b181d" },
-  { green: "#325632" }
-]
-
+  subsets: ["latin"],
+  weight: "400",
+});
 
 const secondaryFont = Roboto({
-  subsets: ['latin'],
-  weight: '400',
-})
+  subsets: ["latin"],
+  weight: "400",
+});
 
-const page = () => {
+export default function HomePage() {
   return (
-    <main className="h-screen w-screen  overflow-y-auto">
-      <div className={`${christmasFont.className} text-[#8b181d]`} >
-        <h1 className="p-10 text-6xl  text-center">Merry Christmas</h1>
+    <main className="h-screen w-screen flex flex-col items-center justify-center p-4 relative overflow-hidden bg-black/20">
+      <div className="absolute inset-0 pointer-events-none">
       </div>
-      <div className='text-center text-[#325632] flex items-center justify-center w-full'>
-        <p className={`${secondaryFont.className} w-[60%] text-xl`}>May your days be full of joy, laughter, and little surprises… and may the coming year fill you with determination, passion, and discipline to chase every goal you dream of!</p>
-      </div>
-    </main >
-  )
-}
 
-export default page
+      <motion.div
+        initial={{ opacity: 0, y: -30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className={`${christmasFont.className} text-[#d42020] text-center`}
+      >
+        <h1 className="text-5xl md:text-7xl drop-shadow-lg">Merry Christmas!</h1>
+      </motion.div>
+
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.3, duration: 0.8 }}
+        className={`${secondaryFont.className} text-[#2e5e2e] text-center max-w-2xl mt-6 px-4 text-lg md:text-xl`}
+      >
+        May your days be full of joy, laughter, and little surprises… and may the coming year fill you with determination, passion, and discipline to chase every goal you dream of!
+      </motion.p>
+
+      {/* Buttons */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.6, duration: 0.6 }}
+        className="flex flex-col sm:flex-row gap-6 mt-10"
+      >
+        <Link
+          href="/mystery"
+          className="group px-8 py-4 bg-[#d42020]/90 text-white font-bold rounded-full shadow-lg hover:bg-[#b01515] transition-all duration-300 hover:shadow-xl hover:scale-105 relative overflow-hidden"
+        >
+          <span className="relative z-10 flex items-center gap-2">
+            Hidden Gift 🎁
+          </span>
+          <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
+        </Link>
+
+        <Link
+          href="/money"
+          className="group px-8 py-4 bg-[#2e5e2e]/90 text-white font-bold rounded-full shadow-lg hover:bg-[#224822] transition-all duration-300 hover:shadow-xl hover:scale-105 relative overflow-hidden"
+        >
+          <span className="relative z-10 flex items-center gap-2">
+            Money 💰
+          </span>
+          <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
+        </Link>
+      </motion.div>
+
+      {/* Blurry Card - SIM Giveaway */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.9, duration: 0.5 }}
+        className="mt-12"
+      >
+        <BlurryCard />
+      </motion.div>
+    </main>
+  );
+}
