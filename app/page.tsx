@@ -37,7 +37,9 @@ export default function HomePage() {
         transition={{ delay: 0.3, duration: 0.8 }}
         className={`${secondaryFont.className} text-[#2e5e2e] text-center max-w-2xl mt-5 sm:mt-6 px-2 sm:px-4 text-base sm:text-lg md:text-xl leading-relaxed`}
       >
-        May your days be full of joy, laughter, and little surprises… and may the coming year fill you with determination, passion, and discipline to chase every goal you dream of!
+        May your days be full of joy, laughter, and little surprises… and may
+        the coming year fill you with determination, passion, and discipline to
+        chase every goal you dream of!
       </motion.p>
 
       <motion.div
@@ -55,6 +57,11 @@ export default function HomePage() {
           </span>
           <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
         </Link>
+
+        {/* -or- separator for both mobile (stacked) and desktop (row) */}
+        <div className="flex items-center justify-center text-sm sm:text-base font-bold text-[#2e5e2e] select-none pointer-events-none">
+          -or-
+        </div>
 
         <Link
           href="/money"
