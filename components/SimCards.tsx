@@ -8,22 +8,28 @@ const christmasFont = Mountains_of_Christmas({ subsets: ["latin"], weight: "400"
 
 const simGifts = [
   {
-    sim: "92300123456?",
-    value: 10,
+    sim: "0721906729594?",
+    value: 15,
     color: "text-green-300",
+    range: { min: 0, max: 7 }
+  },
+  {
+    sim: "4160637490243?",
+    value: 10,
+    color: "text-blue-300",
     range: { min: 7, max: 9 }
   },
   {
-    sim: "92311987654?",
-    value: 5,
-    color: "text-blue-300",
-    range: { min: 1, max: 9 }
+    sim: "3618229260793?",
+    value: 25,
+    color: "text-red-400",
+    range: { min: 0, max: 8 }
   },
   {
-    sim: "92322112233?",
+    sim: "7141290715055?",
     value: 50,
     color: "text-red-400",
-    range: { min: 4, max: 8 }
+    range: { min: 0, max: 9 }
   },
 ];
 
@@ -36,7 +42,6 @@ export default function BlurryCard() {
   } | null>(null);
 
   useEffect(() => {
-    // Pick one random gift (SIM + value + range)
     const gift = simGifts[Math.floor(Math.random() * simGifts.length)];
     setSelectedGift(gift);
   }, []);
