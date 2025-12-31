@@ -9,9 +9,9 @@ const secondaryFont = Roboto({ subsets: ["latin"], weight: "400" });
 
 const YOUTUBE_VIDEOS = [
   "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-  "https://www.youtube.com/watch?v=DLzxrzFCyOs",
-  "https://www.youtube.com/watch?v=oHg5SJYRHA0",
-  "https://www.youtube.com/watch?v=j5a0jTc9S10",
+  "https://www.youtube.com/shorts/f7_ux0b7BZE?si=-dpcQTsNMZSjnSfD",
+  "https://www.youtube.com/watch?v=yry8ZqDLhdQ",
+  "https://www.youtube.com/watch?v=cIwRQwAS_YY",
 ];
 
 export default function MysteryPage() {
