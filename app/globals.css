@@ -4,6 +4,19 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-wine: #760006;
+  --color-wine-dark: #420206;
+  --color-cream: #fbf0dc;
+  --color-sand: #f3d9ae;
+  --color-ink: #3a0205;
+  --color-cocoa: #6e4636;
+  --color-tan: #a9865f;
+  --color-line: #e2cba6;
+  --color-gold: #f7bc3b;
+  --color-berry: #c2233d;
+  --color-pine: #0f2e35;
+  --font-display: var(--font-mountains), var(--font-ethiopic-serif), cursive;
+  --font-body: var(--font-outfit), var(--font-ethiopic), sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
@@ -122,4 +135,59 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* New app screens. /2026 keeps its own look and doesn't use these. */
+.snowflake-bg {
+  background: #760006 url("/bg-phone.webp") center / cover no-repeat;
+}
+
+@media (min-width: 768px) {
+  .snowflake-bg {
+    background-image: url("/bg-desktop.webp");
+  }
+}
+
+.app-root :is(a, button, input, textarea):focus-visible {
+  outline: 3px solid #f7bc3b;
+  outline-offset: 2px;
+}
+
+.app-root .on-gold :is(a, button, input, textarea):focus-visible {
+  outline-color: #0f2e35;
+}
+
+.app-root button:not(:disabled) {
+  cursor: pointer;
+}
+
+@keyframes flip-top {
+  from { transform: rotateX(0); }
+  to { transform: rotateX(-90deg); }
+}
+
+@keyframes flip-bottom {
+  from { transform: rotateX(90deg); }
+  to { transform: rotateX(0); }
+}
+
+.flip-top { animation: flip-top 0.28s ease-in; }
+.flip-bottom { animation: flip-bottom 0.28s ease-out 0.28s backwards; }
+
+@keyframes wobble {
+  0%, 72%, 100% { transform: rotate(0); }
+  76% { transform: rotate(-5deg); }
+  80% { transform: rotate(5deg); }
+  84% { transform: rotate(-4deg); }
+  88% { transform: rotate(3deg); }
+  92% { transform: rotate(-1deg); }
+}
+
+.wobble {
+  animation: wobble 3s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-top, .flip-bottom, .wobble { animation: none; }
 }

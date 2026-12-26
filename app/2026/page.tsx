@@ -49,7 +49,7 @@ export default function HomePage() {
         className="flex flex-col sm:flex-row gap-4 sm:gap-6 mt-8 sm:mt-10"
       >
         <Link
-          href="/mystery"
+          href="/2026/mystery"
           className="group px-6 sm:px-8 py-3 sm:py-4 bg-[#8b181d] text-white font-bold rounded-full shadow-lg hover:bg-[#6a1215] transition-all duration-300 hover:shadow-xl hover:scale-105 relative overflow-hidden text-base sm:text-lg"
         >
           <span className="relative z-10 flex items-center justify-center gap-2">
@@ -64,7 +64,7 @@ export default function HomePage() {
         </div>
 
         <Link
-          href="/money"
+          href="/2026/money"
           className="group px-6 sm:px-8 py-3 sm:py-4 bg-[#2e5e2e] text-white font-bold rounded-full shadow-lg hover:bg-[#224822] transition-all duration-300 hover:shadow-xl hover:scale-105 relative overflow-hidden text-base sm:text-lg"
         >
           <span className="relative z-10 flex items-center justify-center gap-2">

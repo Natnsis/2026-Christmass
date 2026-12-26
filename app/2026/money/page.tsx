@@ -33,7 +33,7 @@ export default function MoneyPage() {
 
           <div className="mt-7 flex justify-center">
             <Link
-              href="/"
+              href="/2026"
               className="px-6 py-3 bg-[#8b181d] text-white font-medium rounded-full shadow hover:bg-[#6a1215] transition-all duration-300 text-base min-w-[140px] text-center"
             >
               ← Back to Joy
