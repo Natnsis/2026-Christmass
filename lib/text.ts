@@ -4,10 +4,13 @@ export function cleanLine(value: unknown, max: number): string {
   return value.normalize("NFC").replace(/[\p{Cc}\p{Zl}\p{Zp}\s]+/gu, " ").trim().slice(0, max).trim();
 }
 
-/** Names match if they differ only in case or spacing. */
+/** A name without its case or extra spacing, for comparing. */
+export function nameKey(name: string): string {
+  return cleanLine(name, 200).normalize("NFKC").toLowerCase();
+}
+
 export function sameName(a: string, b: string): boolean {
-  const norm = (s: string) => cleanLine(s, 200).normalize("NFKC").toLowerCase();
-  return norm(a) === norm(b);
+  return nameKey(a) === nameKey(b);
 }
 
 export function normalizeCode(value: unknown): string {

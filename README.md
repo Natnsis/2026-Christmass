@@ -1,8 +1,8 @@
 # 2026-Christmass
 
-A small Christmas app built with Next.js: a countdown to Ethiopian Christmas (January 7), a gift exchange for groups of friends, and mystery boxes. It works in English and Amharic and can be installed on a phone or computer.
+A small Christmas app built with Next.js on Cloudflare Workers: a countdown to Ethiopian Christmas (January 7), a gift exchange for groups of friends, and mystery boxes. It works in English and Amharic and can be installed on a phone or computer.
 
-Live site: https://2026-christmass.vercel.app
+Live site: https://christmas.nasi.work
 
 ## What's in it
 
@@ -17,15 +17,13 @@ There are no accounts. Each phone keeps a private token in a cookie for every gr
 
 ## Run it locally
 
-You need Node.js 22.18 or later and a Postgres database.
+You need Node.js 22.18 or later. The database runs locally too, so you don't need a Cloudflare account.
 
 ```bash
 git clone https://github.com/Natnsis/2026-Christmass.git
 cd 2026-Christmass
 npm install
-docker run -d --name christmas-app-pg -e POSTGRES_PASSWORD=dev -e POSTGRES_DB=christmas -p 127.0.0.1:55432:5432 postgres:16-alpine
-echo 'DATABASE_URL=postgres://postgres:dev@localhost:55432/christmas' > .env.local
-npm run db:migrate
+npm run db:local
 npm run dev
 ```
 
@@ -34,13 +32,21 @@ Open http://localhost:3000.
 | Command | What it does |
 | --- | --- |
 | `npm test` | Tests the matching and text rules |
-| `npm run db:migrate` | Creates the tables in `DATABASE_URL`. Safe to run again |
-| `npm run lint` | Runs ESLint |
 | `npm run build` | Builds for production |
+| `npm start` | Runs the production build in the local Workers runtime |
+| `npm run db:local` | Creates or updates the tables in the local database |
+| `npm run lint` | Runs ESLint |
+| `npm run types` | Updates `worker-configuration.d.ts` after a change to `wrangler.jsonc` |
 
 ## Deploy
 
-The site runs on Vercel and needs `DATABASE_URL`, which the Neon integration in the Vercel Marketplace sets. Run `npm run db:migrate` against that database once before the first deployment.
+The site runs on Cloudflare Workers through [vinext](https://github.com/cloudflare/vinext), with a D1 database. `wrangler.jsonc` holds the domain, database and rate limit.
+
+```bash
+npx wrangler login
+npm run db:remote   # only when migrations/ has something new
+npm run deploy
+```
 
 ## Where things are
 

@@ -2,16 +2,21 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import type { BoxStyle, BoxView } from "./box-types";
 import { MAX_GUESSES, senderIsRevealed } from "./christmas";
-import { query, transaction } from "./db";
+import { all, run } from "./db";
 import { hashToken, newToken } from "./session";
 import { sameName } from "./text";
 
 export async function createBox(style: BoxStyle, message: string, senderName: string) {
   const id = randomBytes(9).toString("base64url");
   const token = newToken();
-  await query(
-    "insert into boxes (id, style, message, sender_name, token_hash) values ($1, $2, $3, $4, $5)",
-    [id, style, message, senderName, hashToken(token)],
+  await run(
+    "insert into boxes (id, style, message, sender_name, token_hash, created_at) values (?, ?, ?, ?, ?, ?)",
+    id,
+    style,
+    message,
+    senderName,
+    hashToken(token),
+    Date.now(),
   );
   return { id, token };
 }
@@ -22,49 +27,50 @@ type Row = {
   sender_name: string;
   token_hash: string;
   guesses_used: number;
-  guessed: boolean;
+  guessed_at: number | null;
 };
+
+async function findBox(id: string): Promise<Row | null> {
+  const [box] = await all<Row>(
+    `select style, message, sender_name, token_hash, guesses_used, guessed_at
+     from boxes where id = ? and reported_at is null`,
+    id,
+  );
+  return box ?? null;
+}
+
+const isFrom = (box: Row, token: string | null) => token !== null && hashToken(token) === box.token_hash;
 
 /** Returns null if there is no such box, or it was reported. */
 export async function getBoxView(id: string, token: string | null): Promise<BoxView | null> {
-  const [box] = await query<Row>(
-    `select style, message, sender_name, token_hash, guesses_used, guessed_at is not null as guessed
-     from boxes where id = $1 and reported_at is null`,
-    [id],
-  );
+  const box = await findBox(id);
   if (!box) return null;
-  const isSender = token !== null && hashToken(token) === box.token_hash;
+  const isSender = isFrom(box, token);
+  const guessed = box.guessed_at !== null;
   // The only place a sender's name may leave the server.
-  const revealed = isSender || senderIsRevealed(box.guessed, Date.now());
+  const revealed = isSender || senderIsRevealed(guessed, Date.now());
   return {
     style: box.style,
     message: box.message,
     isSender,
-    guessed: box.guessed,
+    guessed,
     guessesLeft: MAX_GUESSES - box.guesses_used,
     sender: revealed ? box.sender_name : null,
   };
 }
 
 export async function guessSender(id: string, token: string | null, guess: string): Promise<void> {
-  await transaction(async (db) => {
-    // Locked, so guesses sent at the same time can't go past the limit.
-    const { rows } = await db.query<Row>(
-      `select sender_name, token_hash, guesses_used, guessed_at is not null as guessed
-       from boxes where id = $1 and reported_at is null for update`,
-      [id],
-    );
-    const box = rows[0];
-    if (!box || box.guessed || box.guesses_used >= MAX_GUESSES) return;
-    if (token !== null && hashToken(token) === box.token_hash) return;
-    if (sameName(guess, box.sender_name)) {
-      await db.query("update boxes set guessed_at = now() where id = $1", [id]);
-    } else {
-      await db.query("update boxes set guesses_used = guesses_used + 1 where id = $1", [id]);
-    }
-  });
+  const box = await findBox(id);
+  if (!box || isFrom(box, token)) return;
+  // The limit is checked in the update itself, so guesses sent together can't pass it.
+  const canGuess = "id = ? and guessed_at is null and guesses_used < ?";
+  if (sameName(guess, box.sender_name)) {
+    await run(`update boxes set guessed_at = ? where ${canGuess}`, Date.now(), id, MAX_GUESSES);
+  } else {
+    await run(`update boxes set guesses_used = guesses_used + 1 where ${canGuess}`, id, MAX_GUESSES);
+  }
 }
 
 export async function reportBox(id: string): Promise<void> {
-  await query("update boxes set reported_at = coalesce(reported_at, now()) where id = $1", [id]);
+  await run("update boxes set reported_at = ? where id = ? and reported_at is null", Date.now(), id);
 }
