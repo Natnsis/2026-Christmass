@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { GroupView } from "@/lib/exchange-types";
 import { formatCode } from "@/lib/text";
+import { cn } from "@/lib/utils";
 import { SleepingBox } from "./art";
 import { GroupAdmin } from "./group-admin";
 import { GroupReveal } from "./group-reveal";
@@ -13,7 +14,15 @@ import { useGroup } from "./use-group";
 
 const BACK = { href: "/exchange", icon: "back" } as const;
 
-export function GroupScreen({ id, initial, privatePath }: { id: string; initial: GroupView | null; privatePath: string }) {
+export function GroupScreen({
+  id,
+  initial,
+  privatePath,
+}: {
+  id: string;
+  initial: GroupView | null;
+  privatePath: string;
+}) {
   const t = useText();
   const { view, refresh, secondsLeft } = useGroup(id, initial);
   const [seenCode, setSeenCode] = useState(false);
@@ -49,14 +58,16 @@ export function GroupScreen({ id, initial, privatePath }: { id: string; initial:
 
   return (
     <Screen back={BACK} title={view.name}>
-      <main className="mx-auto w-full max-w-[520px] md:my-auto">
+      <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-5 md:my-auto md:flex-none">
         <Panel aria-live="polite">
           {view.me.status === "pending" ? (
             <>
               <SleepingBox className="w-[150px] self-center" />
               <div className="flex flex-col gap-3 text-center">
                 <Title>{t.group.waitingTitle}</Title>
-                <p className="text-[17px] leading-[1.45] [overflow-wrap:anywhere]">{t.group.waitingText(view.me.name)}</p>
+                <p className="text-[17px] leading-[1.45] [overflow-wrap:anywhere]">
+                  {t.group.waitingText(view.me.name)}
+                </p>
               </div>
             </>
           ) : (
@@ -68,7 +79,10 @@ export function GroupScreen({ id, initial, privatePath }: { id: string; initial:
               <GroupDetails view={view} className="text-cocoa" />
               <ul>
                 {view.members.map((m) => (
-                  <li key={m.id} className="border-t border-line py-[13px] text-[17px] font-medium [overflow-wrap:anywhere]">
+                  <li
+                    key={m.id}
+                    className="border-t border-line py-[13px] text-[17px] font-medium [overflow-wrap:anywhere]"
+                  >
                     {m.name}
                     {m.isMe && ` (${t.group.you})`}
                   </li>
@@ -77,23 +91,31 @@ export function GroupScreen({ id, initial, privatePath }: { id: string; initial:
             </>
           )}
         </Panel>
+        <PrivateLink path={privatePath} text={t.group.privateLink} className="mt-auto md:mt-0" />
       </main>
-      <PrivateLink path={privatePath} text={t.group.privateLink} />
     </Screen>
   );
 }
 
-function GroupReady({ view, privatePath, onContinue }: { view: GroupView; privatePath: string; onContinue: () => void }) {
+function GroupReady({
+  view,
+  privatePath,
+  onContinue,
+}: {
+  view: GroupView;
+  privatePath: string;
+  onContinue: () => void;
+}) {
   const t = useText();
   const code = view.code ?? "";
   return (
     <Screen back={BACK} title={view.name}>
-      <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-5 md:my-auto md:flex-none">
-        <Panel dark className="text-center">
+      <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-5 md:my-auto md:flex-none lg:grid lg:max-w-[1040px] lg:grid-cols-2">
+        <Panel dark className="text-center lg:flex-1 lg:justify-center">
           <Title>{t.group.ready}</Title>
           <div>
             <div className="text-[15px] text-sand">{t.group.code}</div>
-            <div className="mt-1.5 font-display text-[clamp(56px,21vw,84px)] leading-none font-bold whitespace-nowrap text-sand md:text-[100px]">
+            <div className="mt-1.5 font-display text-[clamp(48px,18vw,84px)] leading-none font-bold whitespace-nowrap text-sand md:text-[100px]">
               {formatCode(code)}
             </div>
           </div>
@@ -102,18 +124,20 @@ function GroupReady({ view, privatePath, onContinue }: { view: GroupView; privat
             <ShareButton path={`/exchange/join/${code}`} text={t.form.joinTitle(view.name)} tone="outline" />
           </div>
         </Panel>
-        <PrivateLink path={privatePath} text={t.group.saveAdminLink} />
-        <Panel className="gap-3.5 md:py-8">
-          <h2 className="text-xl font-semibold">{t.group.next}</h2>
-          <ol className="flex list-decimal flex-col gap-3 pl-[22px] leading-[1.45]">
-            {t.group.steps.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-        </Panel>
-        <button type="button" onClick={onContinue} className={`${buttonClass("cream")} mt-auto min-h-[60px]`}>
-          {t.group.seeRequests}
-        </button>
+        <div className="flex flex-1 flex-col gap-5">
+          <PrivateLink path={privatePath} text={t.group.saveAdminLink} />
+          <Panel className="flex-none gap-3.5 md:py-8">
+            <h2 className="text-xl font-semibold">{t.group.next}</h2>
+            <ol className="flex list-decimal flex-col gap-3 pl-[22px] leading-[1.45]">
+              {t.group.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </Panel>
+          <button type="button" onClick={onContinue} className={`${buttonClass("cream")} mt-auto min-h-[60px]`}>
+            {t.group.seeRequests}
+          </button>
+        </div>
       </main>
     </Screen>
   );
@@ -130,16 +154,21 @@ export function GroupDetails({ view, className }: { view: GroupView; className?:
   );
 }
 
-export function PrivateLink({ path, text }: { path: string; text: string }) {
+export function PrivateLink({ path, text, className }: { path: string; text: string; className?: string }) {
   const t = useText();
   return (
-    <div className="mx-auto mt-auto w-full max-w-[520px] rounded-[22px] bg-wine-dark px-[22px] py-3 text-[15px] leading-[1.45] text-sand">
-      <p>{text}</p>
+    <div
+      className={cn(
+        "mx-auto w-full rounded-[22px] bg-wine-dark px-[22px] py-3 text-[15px] leading-[1.45] text-sand md:flex md:flex-wrap md:items-center md:justify-between md:gap-x-6 md:px-10",
+        className,
+      )}
+    >
+      <p className="md:flex-1">{text}</p>
       <CopyButton
         getText={() => window.location.origin + path}
         label={t.group.copyLink}
         tone="quiet"
-        className="min-h-11 px-0 text-[15px] text-white underline"
+        className="min-h-11 shrink-0 px-0 text-[15px] whitespace-nowrap text-white underline"
       />
     </div>
   );

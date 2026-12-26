@@ -1,12 +1,6 @@
 type Props = { className?: string };
 export type BoxColors = { body: string; lid: string; ribbon: string };
 
-export function SantaHat({ className }: Props) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 128 96" className={className}><path d="M14 62C18 28 42 5 68 7C98 9 116 36 116 66L103 66C102 54 98 47 92 44L94 76Z" fill="#E2384C"/><path d="M68 7C98 9 116 36 116 66L103 66C102 48 92 38 78 32C90 30 84 14 68 7Z" fill="#A5142A"/><rect x="6" y="56" width="94" height="23" rx="11.5" transform="rotate(8 53 67)" fill="#FFF6E4"/><path d="M18 74C44 80 72 84 96 84C100 82 102 78 102 75C74 78 44 74 12 66C12 70 14 73 18 74Z" fill="#E6D3B3"/><circle cx="110" cy="74" r="12" fill="#FFF6E4"/><path d="M100 80C106 84 116 82 121 75C121 84 104 92 100 80Z" fill="#E6D3B3"/></svg>
-  );
-}
-
 export function TreeIcon({ className }: Props) {
   return (
     <svg aria-hidden="true" viewBox="0 0 88 88" className={className}><defs><linearGradient id="gm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4DBB84"/><stop offset="1" stopColor="#23875A"/></linearGradient><clipPath id="cm1"><rect width="88" height="88" rx="25"/></clipPath></defs><g clipPath="url(#cm1)"><rect width="88" height="88" fill="url(#gm1)"/><g fill="#FFFFFF"><circle cx="14" cy="38" r="2.2"/><circle cx="30" cy="30" r="1.6"/><circle cx="76" cy="34" r="2.4"/><circle cx="80" cy="54" r="1.6"/><circle cx="34" cy="46" r="1.4"/></g>

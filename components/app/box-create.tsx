@@ -31,7 +31,7 @@ export function BoxCreate() {
     });
 
   return (
-    <div className="on-gold flex min-h-dvh flex-col bg-gold text-[#10262b] md:flex-row">
+    <div className="on-gold flex min-h-page flex-col bg-gold text-[#10262b] md:flex-row">
       <main className="flex min-w-0 flex-col gap-[26px] px-5 pt-4 pb-8 md:flex-1 md:px-[5%] md:pt-7 md:pb-10">
         <div className="flex items-center gap-3">
           <BackLink href="/" icon="home" className="bg-pine" />
@@ -39,37 +39,46 @@ export function BoxCreate() {
         </div>
 
         {sentId ? (
-          <div className="flex flex-col gap-6 md:my-auto">
-            <Title className="md:text-[70px]">{t.box.wrapped}</Title>
+          <div className="flex flex-col gap-6 md:my-auto md:w-full md:max-w-[560px]">
+            <Title className="md:text-[44px] lg:text-[60px]">{t.box.wrapped}</Title>
             <p className="text-lg leading-[1.45]">{t.box.wrappedText}</p>
             <div className="grid grid-cols-2 gap-2.5">
-              <CopyButton getText={() => `${window.location.origin}/box/${sentId}`} label={t.box.copyLink} tone="pine" />
+              <CopyButton
+                getText={() => `${window.location.origin}/box/${sentId}`}
+                label={t.box.copyLink}
+                tone="pine"
+              />
               <ShareButton path={`/box/${sentId}`} text={t.box.someoneLeft} tone="berry" />
             </div>
-            <Link href={`/box/${sentId}`} className="flex min-h-11 items-center self-start text-[17px] font-semibold underline">
-              {t.box.seeIt}
-            </Link>
-            <button
-              type="button"
-              className="flex min-h-11 items-center self-start text-[17px] font-semibold underline"
-              onClick={() => {
-                setSentId(null);
-                setMessage("");
-              }}
-            >
-              {t.box.another}
-            </button>
+            <div className="flex flex-wrap gap-x-7">
+              <Link
+                href={`/box/${sentId}`}
+                className="flex min-h-11 items-center self-start text-[17px] font-semibold underline"
+              >
+                {t.box.seeIt}
+              </Link>
+              <button
+                type="button"
+                className="flex min-h-11 items-center self-start text-[17px] font-semibold underline"
+                onClick={() => {
+                  setSentId(null);
+                  setMessage("");
+                }}
+              >
+                {t.box.another}
+              </button>
+            </div>
           </div>
         ) : (
           <form
             noValidate
-            className="contents"
+            className="flex flex-col gap-[22px] md:my-auto md:w-full md:max-w-[560px]"
             onSubmit={(e) => {
               e.preventDefault();
               wrap();
             }}
           >
-            <Title className="mt-2 md:text-[70px]">{t.box.leave}</Title>
+            <Title className="mt-2 md:mt-0 md:text-[44px] lg:text-[60px]">{t.box.leave}</Title>
             <fieldset>
               <legend className="mb-2.5 font-bold">{t.box.pick}</legend>
               <div className="flex flex-wrap gap-3">
@@ -130,7 +139,9 @@ export function BoxCreate() {
       >
         <MysteryGift {...BOX_COLORS[style]} className="w-full max-w-[240px] md:max-w-[340px]" />
         <div className="text-center">
-          <p className="font-display text-[34px] leading-[1.1] font-bold md:text-[41px] [[lang=am]_&]:text-[26px]">{t.box.someoneLeft}</p>
+          <p className="font-display text-[34px] leading-[1.1] font-bold text-balance md:text-[36px] lg:text-[41px] [[lang=am]_&]:text-[26px]">
+            {t.box.someoneLeft}
+          </p>
           <p className="mx-auto mt-3 max-w-[340px] leading-[1.45] text-[#bfd3d0]">{t.box.previewNote}</p>
         </div>
       </section>

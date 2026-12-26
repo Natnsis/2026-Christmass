@@ -138,13 +138,46 @@
 }
 
 /* New app screens. /2026 keeps its own look and doesn't use these. */
+.app-root {
+  --page-zoom: 1;
+}
+
+/* On big monitors everything grows together, like zooming the browser. */
+@media (min-width: 1536px) and (min-height: 850px) {
+  .app-root {
+    --page-zoom: 1.25;
+    zoom: var(--page-zoom);
+  }
+}
+
+/* Fills the window. Viewport units grow with zoom, so undo that. */
+@utility min-h-page {
+  min-height: calc(100dvh / var(--page-zoom));
+}
+
+.app-root p {
+  text-wrap: pretty;
+}
+
 .snowflake-bg {
-  background: #760006 url("/bg-phone.webp") center / cover no-repeat;
+  position: relative;
+  isolation: isolate;
+  background: #760006;
+}
+
+/* Fixed to the window, so the pattern keeps its size on long pages. */
+.snowflake-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("/bg-phone.webp") center / cover no-repeat;
 }
 
 @media (min-width: 768px) {
-  .snowflake-bg {
-    background-image: url("/bg-desktop.webp");
+  /* Dimmed on wide screens, where big snowflakes compete with the content. */
+  .snowflake-bg::before {
+    background-image: linear-gradient(rgb(118 0 6 / 0.6), rgb(118 0 6 / 0.6)), url("/bg-desktop.webp");
   }
 }
 

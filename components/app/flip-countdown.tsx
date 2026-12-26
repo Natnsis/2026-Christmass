@@ -3,7 +3,6 @@
 import { useState, useSyncExternalStore } from "react";
 import { CHRISTMAS } from "@/lib/christmas";
 import { cn } from "@/lib/utils";
-import { SantaHat } from "./art";
 import { useText } from "./i18n";
 
 const minutesLeft = () => Math.max(0, Math.ceil((CHRISTMAS - Date.now()) / 60_000));
@@ -49,7 +48,14 @@ export function FlipCountdown() {
             </div>
           ))}
         </div>
-        <SantaHat className="pointer-events-none absolute -top-16 -right-4 w-28 md:-top-[97px] md:-right-[26px] md:w-[168px]" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- small, already compressed */}
+        <img
+          src="/logo.webp"
+          alt=""
+          width={480}
+          height={281}
+          className="pointer-events-none absolute -top-[52px] -right-4 w-[98px] min-[380px]:-top-[62px] min-[380px]:-right-5 min-[380px]:w-[118px] md:-top-[92px] md:-right-8 md:w-[176px]"
+        />
       </div>
     </div>
   );

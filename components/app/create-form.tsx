@@ -25,7 +25,7 @@ export function CreateForm({ dark }: { dark?: boolean }) {
   return (
     <form
       noValidate
-      className="contents"
+      className="flex flex-col gap-[22px] lg:grid lg:grid-cols-2 lg:gap-x-5"
       onSubmit={(e) => {
         e.preventDefault();
         submit(() => createGroup({ ...form, takingPart, gender }));
@@ -33,7 +33,7 @@ export function CreateForm({ dark }: { dark?: boolean }) {
     >
       <Field label={t.form.groupName} maxLength={40} {...bind("groupName")} />
       <Field label={t.form.yourName} maxLength={30} autoComplete="given-name" {...bind("name")} />
-      <label className="flex min-h-12 cursor-pointer items-center gap-3 text-[17px] font-medium">
+      <label className="flex min-h-12 cursor-pointer items-center gap-3 text-[17px] font-medium lg:col-span-2 lg:-my-2">
         <input
           type="checkbox"
           checked={takingPart}
@@ -48,12 +48,12 @@ export function CreateForm({ dark }: { dark?: boolean }) {
           <Field label={t.form.wishlist} note={t.form.wishlistNote} maxLength={120} {...bind("wishlist")} />
         </>
       )}
-      <div className="grid gap-[22px] lg:grid-cols-2 lg:gap-2.5">
+      <div className="grid gap-[22px] lg:contents">
         <Field label={t.form.budget} inputMode="numeric" maxLength={7} {...bind("budget")} />
         <Field label={t.form.date} type="date" {...bind("date")} />
       </div>
-      <ErrorText>{message}</ErrorText>
-      <Button type="submit" tone={dark ? "sand" : "wine"} disabled={pending}>
+      <ErrorText className="lg:col-span-2">{message}</ErrorText>
+      <Button type="submit" tone={dark ? "sand" : "wine"} disabled={pending} className="lg:col-span-2">
         {t.form.submitCreate}
       </Button>
     </form>

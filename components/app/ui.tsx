@@ -38,7 +38,7 @@ export function Screen({
   children: React.ReactNode;
 }) {
   return (
-    <div className="snowflake-bg flex min-h-dvh flex-col gap-5 px-5 pt-5 pb-6 text-ink md:gap-8 md:px-[5%] md:pt-7 md:pb-10">
+    <div className="snowflake-bg flex min-h-page flex-col gap-5 px-5 pt-5 pb-6 text-ink md:gap-6 md:px-[5%] md:pt-7 md:pb-8">
       <div className="flex max-w-full items-center gap-3 self-start rounded-[20px] bg-wine-dark py-1.5 pr-5 pl-1.5 text-white">
         <BackLink {...back} />
         <span className="min-w-0 truncate text-[17px] font-semibold">{title}</span>
@@ -77,7 +77,7 @@ export function Panel({ dark, className, ...props }: { dark?: boolean } & React.
   return (
     <section
       className={cn(
-        "flex flex-col gap-[22px] rounded-[32px] px-[22px] pt-7 pb-[22px] md:rounded-[40px] md:px-10 md:pt-11 md:pb-10",
+        "flex flex-col gap-[22px] rounded-[32px] px-[22px] pt-7 pb-[22px] md:rounded-[40px] md:px-10 md:pt-10 md:pb-9",
         dark ? "bg-wine-dark text-white" : "bg-cream text-ink",
         className,
       )}
@@ -158,10 +158,10 @@ export function GenderPicker({ value, onChange }: { value: Gender | null; onChan
   );
 }
 
-export function ErrorText({ children }: { children: React.ReactNode }) {
+export function ErrorText({ children, className }: { children: React.ReactNode; className?: string }) {
   // Always present, so screen readers announce text that appears in it.
   return (
-    <div role="alert" className={children ? "rounded-2xl bg-white px-4 py-3 text-[15px] leading-snug font-medium text-[#9b1020]" : "hidden"}>
+    <div role="alert" className={cn(children ? "rounded-2xl bg-white px-4 py-3 text-[15px] leading-snug font-medium text-[#9b1020]" : "hidden", className)}>
       {children}
     </div>
   );
@@ -226,7 +226,17 @@ export function ShareButton({ path, text, tone, className }: { path: string; tex
 }
 
 /** The woven tibeb strip. */
-export function Ribbon({ size, dark, className }: { size: number; dark: string; className?: string }) {
+export function Ribbon({
+  size,
+  ground = "#F7BC3B",
+  center = "#420206",
+  className,
+}: {
+  size: number;
+  ground?: string;
+  center?: string;
+  className?: string;
+}) {
   const id = useId();
   const h = size / 2;
   const q = size / 4;
@@ -234,9 +244,9 @@ export function Ribbon({ size, dark, className }: { size: number; dark: string; 
     <svg aria-hidden="true" className={className}>
       <defs>
         <pattern id={id} width={size} height={size} patternUnits="userSpaceOnUse">
-          <rect width={size} height={size} fill="#F7BC3B" />
+          <rect width={size} height={size} fill={ground} />
           <path d={`M${h} 0L${size} ${h}L${h} ${size}L0 ${h}Z`} fill="#C2233D" />
-          <path d={`M${h} ${q}L${h + q} ${h}L${h} ${h + q}L${q} ${h}Z`} fill={dark} />
+          <path d={`M${h} ${q}L${h + q} ${h}L${h} ${h + q}L${q} ${h}Z`} fill={center} />
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill={`url(#${id})`} />

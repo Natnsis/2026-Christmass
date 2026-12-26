@@ -14,11 +14,11 @@ export function ExchangeStart({ groups }: { groups: MyGroup[] }) {
   const t = useText();
   return (
     <Screen back={{ href: "/", icon: "home" }} title={t.exchange.title}>
-      <main className="mx-auto flex w-full max-w-[520px] flex-col gap-5 md:my-auto md:max-w-[1000px] md:gap-7">
-        {groups.length > 0 && <MyGroups groups={groups} />}
-        <div className="flex flex-col gap-5 md:flex-row md:items-start md:gap-7">
+      <main className="mx-auto flex w-full max-w-[520px] flex-col gap-5 md:my-auto lg:max-w-[1120px] lg:flex-row lg:items-start lg:gap-6">
+        <div className="flex flex-col gap-5 lg:w-[400px] lg:shrink-0 lg:gap-6">
+          {groups.length > 0 && <MyGroups groups={groups} />}
           <CodeForm />
-          <Panel dark className="gap-4 md:hidden">
+          <Panel dark className="gap-4 lg:hidden">
             <div>
               <h2 className="mb-1.5 text-xl font-semibold">{t.exchange.ownTitle}</h2>
               <p className="text-[15px] leading-[1.45] text-sand">{t.exchange.ownText}</p>
@@ -27,13 +27,13 @@ export function ExchangeStart({ groups }: { groups: MyGroup[] }) {
               {t.exchange.create}
             </Link>
           </Panel>
-          <Panel dark className="hidden min-w-0 flex-1 md:flex">
-            <Title as="h2" className="text-sand">
-              {t.exchange.ownTitleWide}
-            </Title>
-            <CreateForm dark />
-          </Panel>
         </div>
+        <Panel dark className="hidden min-w-0 flex-1 lg:flex">
+          <Title as="h2" className="text-sand">
+            {t.exchange.ownTitleWide}
+          </Title>
+          <CreateForm dark />
+        </Panel>
       </main>
     </Screen>
   );
@@ -46,8 +46,8 @@ function CodeForm() {
   const [bad, setBad] = useState(false);
 
   return (
-    <Panel className="min-w-0 md:flex-1">
-      <Title>{t.exchange.gotCode}</Title>
+    <Panel className="min-w-0 lg:px-8">
+      <Title className="lg:text-[44px]">{t.exchange.gotCode}</Title>
       <form
         className="contents"
         onSubmit={(e) => {
@@ -78,7 +78,7 @@ function CodeForm() {
           {t.exchange.find}
         </Button>
       </form>
-      <p className="hidden text-[15px] leading-[1.45] text-cocoa md:block">{t.exchange.nextHint}</p>
+      <p className="hidden text-[15px] leading-[1.45] text-cocoa lg:block">{t.exchange.nextHint}</p>
     </Panel>
   );
 }

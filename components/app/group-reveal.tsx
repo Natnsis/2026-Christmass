@@ -33,15 +33,22 @@ export function GroupReveal({ privatePath, ...props }: Props & { privatePath: st
         </main>
       ) : (
         <>
-          {!view.me.takingPart ? <NotTakingPart view={view} /> : view.match ? <Match {...props} /> : <Closed {...props} />}
-          <PrivateLink path={privatePath} text={linkText} />
+          {!view.me.takingPart ? (
+            <NotTakingPart view={view} />
+          ) : view.match ? (
+            <Match {...props} />
+          ) : (
+            <Closed {...props} />
+          )}
+          <PrivateLink path={privatePath} text={linkText} className="max-w-[520px] lg:max-w-[1080px]" />
         </>
       )}
     </Screen>
   );
 }
 
-const LAYOUT = "mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-5 md:max-w-[1100px] md:flex-row md:items-center md:gap-[5%]";
+const LAYOUT =
+  "mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-5 lg:grid lg:max-w-[1080px] lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:content-center lg:items-center lg:gap-x-16";
 
 function Closed({ id, refresh }: Props) {
   const t = useText();
@@ -69,23 +76,18 @@ function Closed({ id, refresh }: Props) {
 
   return (
     <main className={LAYOUT}>
-      <Panel dark className="md:order-2 md:flex-1">
-        <Title className="text-sand md:text-[64px]">{t.reveal.someone}</Title>
+      <Panel dark className="lg:order-2">
+        <Title className="text-sand lg:text-[64px]">{t.reveal.someone}</Title>
         <ErrorText>{failed && t.common.offline}</ErrorText>
-        <Button tone="cream" disabled={pending} onClick={open} className="hidden md:flex">
+        <Button tone="cream" disabled={pending} onClick={open} className="hidden lg:flex">
           {t.reveal.open}
         </Button>
       </Panel>
       {/* The button below does the same, so keyboards and screen readers skip this one. */}
       <button type="button" tabIndex={-1} aria-hidden="true" onClick={open} className="grid flex-1 place-items-center">
-        <ClosedBox className="wobble max-h-[46dvh] w-full max-w-[330px] md:max-h-none md:max-w-[420px]" />
+        <ClosedBox className="wobble max-h-[46dvh] w-full max-w-[330px] lg:max-h-[60dvh] lg:max-w-[420px]" />
       </button>
-      <Button
-        tone="cream"
-        disabled={pending}
-        onClick={open}
-        className="min-h-[60px] md:hidden"
-      >
+      <Button tone="cream" disabled={pending} onClick={open} className="min-h-[60px] lg:hidden">
         {shakes ? t.reveal.shake : t.reveal.open}
       </Button>
     </main>
@@ -114,12 +116,12 @@ function Match({ id, view, refresh }: Props) {
 
   return (
     <main className={LAYOUT}>
-      <OpenBox className="order-2 max-h-[34dvh] w-full max-w-[300px] flex-1 self-center overflow-visible md:max-h-none md:order-1 md:max-w-[460px]" />
-      <div className="contents md:order-2 md:flex md:flex-1 md:flex-col md:gap-5">
-        <Panel dark className="order-1 gap-4 text-center md:text-left">
+      <OpenBox className="order-3 mt-3 max-h-[40dvh] w-full max-w-[300px] self-center overflow-visible lg:order-1 lg:mt-0 lg:max-h-[60dvh] lg:max-w-[420px]" />
+      <div className="contents lg:order-2 lg:flex lg:min-w-0 lg:flex-col lg:gap-5">
+        <Panel dark className="order-1 gap-4 text-center lg:text-left">
           <h1 className="font-display font-bold [overflow-wrap:anywhere] text-sand">
-            <span className="block text-[32px] leading-[1.2] text-white md:text-[42px]">{t.reveal.givingTo}</span>
-            <span className="block leading-none md:[zoom:1.3]" style={{ fontSize: nameSize }}>
+            <span className="block text-[32px] leading-[1.2] text-white lg:text-[42px]">{t.reveal.givingTo}</span>
+            <span className="mt-2 block leading-none lg:[zoom:1.15]" style={{ fontSize: nameSize }}>
               {match.name}
             </span>
           </h1>
@@ -129,15 +131,21 @@ function Match({ id, view, refresh }: Props) {
               <p className="text-[17px] leading-[1.45] [overflow-wrap:anywhere]">{match.wishlist}</p>
             </div>
           )}
-          <GroupDetails view={view} className="leading-normal" />
+          <GroupDetails view={view} className="leading-normal lg:flex lg:flex-wrap lg:gap-x-6" />
           <p aria-live="polite" className="text-[15px] leading-[1.45] text-sand">
             {match.giftReady ? t.reveal.adminSees : t.reveal.onlyYou}
           </p>
           <ReadyCount view={view} />
         </Panel>
-        <div className="order-3 flex flex-col gap-3">
+        <div className="order-2 flex flex-col gap-3">
           <ErrorText>{failed && t.common.offline}</ErrorText>
-          <Button tone="cream" disabled={pending} aria-pressed={match.giftReady} onClick={toggle} className="min-h-[60px]">
+          <Button
+            tone="cream"
+            disabled={pending}
+            aria-pressed={match.giftReady}
+            onClick={toggle}
+            className="min-h-[60px]"
+          >
             {match.giftReady ? t.reveal.undo : t.reveal.giftReady}
           </Button>
         </div>

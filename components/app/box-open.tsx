@@ -30,7 +30,7 @@ export function BoxOpen({ id, initial }: { id: string; initial: BoxView | null }
 
   if (box && !opened) {
     return (
-      <main className="flex min-h-dvh flex-col items-center justify-center gap-8 bg-pine px-5 py-8 text-center text-white">
+      <main className="flex min-h-page flex-col items-center justify-center gap-8 bg-pine px-5 py-8 text-center text-white">
         <MysteryGift {...BOX_COLORS[box.style]} className="wobble w-full max-w-[300px]" />
         <Title>{t.box.someoneLeft}</Title>
         <Button tone="berry" className="w-full max-w-[350px]" onClick={() => setOpened(true)}>
@@ -41,37 +41,48 @@ export function BoxOpen({ id, initial }: { id: string; initial: BoxView | null }
   }
 
   return (
-    <div className="on-gold min-h-dvh bg-gold text-[#10262b]">
-      <div className="mx-auto flex min-h-dvh max-w-[560px] flex-col gap-7 px-5 pt-4 pb-6 md:py-10">
-        <div className="flex items-center gap-3">
+    <div className="on-gold flex min-h-page bg-gold text-[#10262b]">
+      <div className="flex min-w-0 flex-1 flex-col gap-7 px-5 pt-4 pb-6 md:px-[5%] md:pt-7 md:pb-10">
+        <div className="flex items-center gap-3 md:max-w-[560px]">
           <BackLink href="/" icon="home" className="bg-pine" />
           <span className="flex-1 text-lg font-semibold">{t.box.title}</span>
           {box && !box.isSender && (
-            <button type="button" onClick={() => setReporting(true)} className="h-11 px-1.5 text-[15px] font-semibold underline">
+            <button
+              type="button"
+              onClick={() => setReporting(true)}
+              className="h-11 px-1.5 text-[15px] font-semibold underline"
+            >
               {t.box.report}
             </button>
           )}
         </div>
 
-        {box ? (
-          <main className="flex flex-col gap-[30px]">
-            <div className="overflow-hidden rounded-md bg-white">
-              <p className="px-6 pt-7 pb-[30px] text-[23px] leading-[1.4] font-medium [overflow-wrap:anywhere]">{box.message}</p>
-              <Ribbon size={24} dark="#0F2E35" className="block h-6 w-full" />
-            </div>
-            {box.isSender ? <SenderStatus id={id} box={box} /> : <Guessing id={id} box={box} onChange={setBox} />}
-            <ErrorText>{error}</ErrorText>
-          </main>
-        ) : (
-          <main className="flex flex-col gap-4">
-            <Title>{t.box.goneTitle}</Title>
-            <p className="text-lg leading-[1.45]">{t.box.goneText}</p>
-          </main>
-        )}
+        <div className="flex w-full flex-1 flex-col gap-7 md:my-auto md:max-w-[560px] md:flex-none">
+          {box ? (
+            <main className="flex flex-col gap-[30px]">
+              <div className="overflow-hidden rounded-md bg-white">
+                <p className="px-6 pt-7 pb-[30px] text-[23px] leading-[1.4] font-medium [overflow-wrap:anywhere]">
+                  {box.message}
+                </p>
+                <Ribbon size={24} ground="#0F2E35" center="#F1F5F2" className="block h-6 w-full" />
+              </div>
+              {box.isSender ? <SenderStatus id={id} box={box} /> : <Guessing id={id} box={box} onChange={setBox} />}
+              <ErrorText>{error}</ErrorText>
+            </main>
+          ) : (
+            <main className="flex flex-col gap-4">
+              <Title>{t.box.goneTitle}</Title>
+              <p className="text-lg leading-[1.45]">{t.box.goneText}</p>
+            </main>
+          )}
 
-        <Link href="/box/new" className={`${buttonClass("berry")} mt-auto min-h-[60px]`}>
-          {t.box.sendOne}
-        </Link>
+          <Link href="/box/new" className={`${buttonClass("berry")} mt-auto min-h-[60px] md:mt-0`}>
+            {t.box.sendOne}
+          </Link>
+        </div>
+      </div>
+      <div className="hidden flex-1 place-items-center bg-pine px-[5%] md:grid">
+        <MysteryGift {...BOX_COLORS[box?.style ?? "red"]} className="w-full max-w-[340px]" />
       </div>
 
       {reporting && (
@@ -144,7 +155,10 @@ function Guessing({ id, box, onChange }: { id: string; box: BoxView; onChange: (
         {!box.sender && (
           <div role="img" aria-label={t.box.guessesLeft(box.guessesLeft)} className="flex gap-1.5">
             {Array.from({ length: MAX_GUESSES }, (_, i) => (
-              <span key={i} className={`size-4 rounded-full border-2 border-pine ${i < box.guessesLeft ? "bg-pine" : ""}`} />
+              <span
+                key={i}
+                className={`size-4 rounded-full border-2 border-pine ${i < box.guessesLeft ? "bg-pine" : ""}`}
+              />
             ))}
           </div>
         )}

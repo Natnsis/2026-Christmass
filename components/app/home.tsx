@@ -9,27 +9,25 @@ import { InstallBanner } from "./install-banner";
 export function Home({ boxesReady }: { boxesReady: number }) {
   const t = useText();
   return (
-    <div className="snowflake-bg min-h-dvh text-white">
-      <div className="mx-auto flex min-h-dvh max-w-[600px] flex-col justify-between gap-6 px-5 pt-5 pb-6 md:justify-center md:py-10">
-        <div className="flex flex-col gap-10 md:gap-16">
-          <div className="self-end">
-            <LanguageSwitch />
-          </div>
-          <main className="flex flex-col gap-8 rounded-[32px] bg-wine-dark px-4 pt-[26px] pb-[22px] md:gap-11 md:rounded-[40px] md:px-8 md:pt-11 md:pb-9">
-            <FlipCountdown />
-            <nav aria-label={t.home.apps} className="grid grid-cols-3 gap-1">
-              <Tile href="/2026" name={t.home.christmas2026} icon={<TreeIcon className={ICON} />} />
-              <Tile
-                href="/exchange"
-                name={t.home.exchange}
-                icon={<ReindeerIcon className={ICON} />}
-                badge={boxesReady}
-                label={boxesReady > 0 ? t.home.boxesReady(boxesReady) : undefined}
-              />
-              <Tile href="/box/new" name={t.home.box} icon={<MysteryIcon className={ICON} />} />
-            </nav>
-          </main>
+    <div className="snowflake-bg text-white">
+      <div className="mx-auto flex min-h-page max-w-[600px] flex-col gap-6 px-5 pt-5 pb-6 md:py-10">
+        <div className="self-end md:absolute md:top-7 md:right-[5%]">
+          <LanguageSwitch />
         </div>
+        <main className="my-auto flex flex-col gap-8 rounded-[32px] bg-wine-dark px-4 pt-[26px] pb-[22px] md:gap-11 md:rounded-[40px] md:px-8 md:pt-11 md:pb-9">
+          <FlipCountdown />
+          <nav aria-label={t.home.apps} className="grid grid-cols-3 gap-1 md:gap-6">
+            <Tile href="/2026" name={t.home.christmas2026} icon={<TreeIcon className={ICON} />} />
+            <Tile
+              href="/exchange"
+              name={t.home.exchange}
+              icon={<ReindeerIcon className={ICON} />}
+              badge={boxesReady}
+              label={boxesReady > 0 ? t.home.boxesReady(boxesReady) : undefined}
+            />
+            <Tile href="/box/new" name={t.home.box} icon={<MysteryIcon className={ICON} />} />
+          </nav>
+        </main>
         <InstallBanner />
       </div>
     </div>
@@ -38,7 +36,19 @@ export function Home({ boxesReady }: { boxesReady: number }) {
 
 const ICON = "w-full max-w-[92px] md:max-w-[124px]";
 
-function Tile({ href, name, icon, badge = 0, label }: { href: string; name: string; icon: React.ReactNode; badge?: number; label?: string }) {
+function Tile({
+  href,
+  name,
+  icon,
+  badge = 0,
+  label,
+}: {
+  href: string;
+  name: string;
+  icon: React.ReactNode;
+  badge?: number;
+  label?: string;
+}) {
   return (
     <Link
       href={href}
